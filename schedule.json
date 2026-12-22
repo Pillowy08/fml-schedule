@@ -1,6 +1,6 @@
 {
   "class_name": "11Б",
-  "updated_at": "2026-12-22T15:01:54.125327+03:00",
+  "updated_at": "2026-12-22T15:12:37.888974+03:00",
   "dates": [
     {
       "date": "2026-12-22",
@@ -12,77 +12,88 @@
           "subject": "Геометрия",
           "room": "302",
           "time": "8.00",
-          "changed": true
+          "changed": true,
+          "end_time": "8.40"
         },
         {
           "number": 1,
           "subject": "Геометрия",
           "room": "323",
           "time": "8.00",
-          "changed": false
+          "changed": false,
+          "end_time": "8.40"
         },
         {
           "number": 2,
           "subject": "Программирован.",
           "room": "319",
           "time": "8.55",
-          "changed": false
+          "changed": false,
+          "end_time": "9.35"
         },
         {
           "number": 2,
           "subject": "Вер. и стат.",
           "room": "323",
           "time": "8.55",
-          "changed": false
+          "changed": false,
+          "end_time": "9.35"
         },
         {
           "number": 3,
           "subject": "Программирован.",
           "room": "319",
           "time": "9.50",
-          "changed": true
+          "changed": true,
+          "end_time": "10.30"
         },
         {
           "number": 4,
           "subject": "Геометрия",
           "room": "302",
           "time": "10.50",
-          "changed": false
+          "changed": false,
+          "end_time": "11.30"
         },
         {
           "number": 4,
           "subject": "Программирован.",
           "room": "319",
           "time": "10.50",
-          "changed": false
+          "changed": false,
+          "end_time": "11.30"
         },
         {
           "number": 5,
           "subject": "Русский язык",
           "room": "407",
           "time": "11.50",
-          "changed": false
+          "changed": false,
+          "end_time": "12.30"
         },
         {
           "number": 6,
           "subject": "Литература",
           "room": "407",
           "time": "12.45",
-          "changed": false
+          "changed": false,
+          "end_time": "13.25"
         },
         {
           "number": 7,
           "subject": "Физика",
           "room": "323",
           "time": "13.35",
-          "changed": false
+          "changed": false,
+          "end_time": "14.15"
         },
         {
           "number": 8,
           "subject": "Физика",
           "room": "323",
           "time": "14.20",
-          "changed": false
+          "changed": false,
+          "end_time": "15.00"
         }
       ],
       "error": null
