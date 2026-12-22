@@ -1,20 +1,19 @@
-// Scriptable • ФМЛ 11Б
-// В параметре виджета укажите HTTPS-адрес schedule.json (см. README).
-// Без адреса виджет показывает свежие ссылки школьного сайта.
+// Scriptable • ФМЛ 11Б — текущий и следующий урок
 const SOURCE = 'https://kirov-fml.gosuslugi.ru/glavnoe/raspisanie/';
-const ENDPOINT = 'https://raw.githubusercontent.com/Pillowy08/fml-schedule/main/schedule.json'; // или вставьте сюда URL schedule.json
+const ENDPOINT = 'https://raw.githubusercontent.com/Pillowy08/fml-schedule/main/schedule.json';
 const endpoint = (args.widgetParameter || ENDPOINT).trim();
 const fm = FileManager.local();
-const cache = fm.joinPath(fm.documentsDirectory(), 'fml-11b-' + (endpoint ? 'json' : 'links') + '.json');
+const cache = fm.joinPath(fm.documentsDirectory(), 'fml-11b-json.json');
 const family = config.widgetFamily || 'large';
+const small = family === 'small';
 const w = new ListWidget();
 w.backgroundColor = new Color('#101722');
-w.setPadding(13, 15, 13, 15);
+w.setPadding(small ? 10 : 14, small ? 10 : 15, small ? 10 : 14, small ? 10 : 15);
 w.url = SOURCE;
-w.refreshAfterDate = new Date(Date.now() + 30*60*1000);
 const fg = Color.white();
 const muted = new Color('#9AAAC0');
 const amber = new Color('#FFD166');
+const green = new Color('#70E0AC');
 
 function label(stack, text, size, color, bold=false) {
   const t = stack.addText(String(text));
@@ -24,89 +23,110 @@ function label(stack, text, size, color, bold=false) {
   t.minimumScaleFactor = .65;
   return t;
 }
-function mskDay(d = new Date()) { return new Date(d.getTime()+3*3600000).toISOString().slice(0,10); }
-function dayLabel(day) {
-  if (day === mskDay()) return 'Сегодня • '+day.slice(8)+'.'+day.slice(5,7);
-  if (day === mskDay(new Date(Date.now()+86400000))) return 'Завтра • '+day.slice(8)+'.'+day.slice(5,7);
-  return day.slice(8)+'.'+day.slice(5,7);
+function msk(d = new Date()) { return new Date(d.getTime()+3*3600000); }
+function clock(min) {return String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0');}
+function asMin(s) {
+  const m=String(s||'').trim().match(/^(\d{1,2})[.:](\d{2})(?::\d{2})?$/);
+  return m && Number(m[1])<24 && Number(m[2])<60 ? Number(m[1])*60+Number(m[2]) : null;
 }
-function updated(iso) {
-  return new Date(new Date(iso).getTime()+3*3600000).toISOString().slice(11,16)+' МСК';
+function dayLabel(day, today) {
+  return (day===today?'Сегодня • ':'')+day.slice(8)+'.'+day.slice(5,7);
 }
-function extractLinks(html) {
-  const a = /<a\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
-  const months = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(' ');
-  const today = new Date(mskDay()+'T00:00:00Z');
-  const list=[]; let m;
-  while ((m=a.exec(html))) {
-    const title=m[2].replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
-    if (!/^Изменени[ея]\s+в\s+расписании/i.test(title)) continue;
-    const d=title.toLowerCase().match(/(\d{1,2})\s+([а-яё]+)/i);
-    if (!d || !months.includes(d[2])) continue;
-    const candidates=[-1,0,1].map(y=>new Date(Date.UTC(today.getUTCFullYear()+y,months.indexOf(d[2]),Number(d[1]))));
-    candidates.sort((x,y)=>Math.abs(x-today)-Math.abs(y-today));
-    const url=m[1].startsWith('/')?'https://kirov-fml.gosuslugi.ru'+m[1]:m[1];
-    if (!url.startsWith('https://kirov-fml.gosuslugi.ru/')) continue;
-    list.push({date:candidates[0].toISOString().slice(0,10),title,url,lessons:[]});
+function slots(day) {
+  const byNum = {};
+  for (const l of (day.lessons || [])) {
+    const start=asMin(l.time);
+    if(start===null) continue;
+    const parsedEnd=asMin(l.end_time);
+    const end=parsedEnd!==null && parsedEnd>start ? parsedEnd : start+40;
+    const key=l.number+'@'+start;
+    if(!byNum[key]) byNum[key]={number:l.number,start,end,approximate:parsedEnd===null||parsedEnd<=start,items:[],date:day.date,url:day.url||SOURCE};
+    const slot=byNum[key];
+    if(!slot.items.some(x=>x.subject===l.subject&&x.room===l.room)) slot.items.push(l);
   }
-  if (!list.length) throw Error('Список изменений не найден');
-  list.sort((a,b)=>a.date.localeCompare(b.date));
-  const future=list.filter(x=>x.date>=mskDay());
-  return {updated_at:new Date().toISOString(), dates:(future.length?future:list.slice(-1)).slice(0,3),links_only:true};
+  return Object.values(byNum).sort((a,b)=>a.start-b.start);
 }
 let data, offline=false;
 try {
-  const r = new Request(endpoint || SOURCE);
+  const r = new Request(endpoint);
   r.timeoutInterval=15;
-  data=endpoint?await r.loadJSON():extractLinks(await r.loadString());
-  if (!Array.isArray(data.dates) || !data.updated_at || (endpoint && data.class_name!=='11Б')) throw Error('Неверные данные');
+  data=await r.loadJSON();
+  if (!Array.isArray(data.dates) || !data.updated_at || data.class_name!=='11Б') throw Error('Неверные данные');
   fm.writeString(cache,JSON.stringify(data));
 } catch(e) {
   offline=true;
   try { data=JSON.parse(fm.readString(cache)); } catch(_) {}
 }
+const now=new Date();
+const local=msk(now);
+const today=local.toISOString().slice(0,10);
+const minute=local.getUTCHours()*60+local.getUTCMinutes()+local.getUTCSeconds()/60;
+const dates=(data?.dates||[]).slice().sort((a,b)=>a.date.localeCompare(b.date));
+const day=dates.find(d=>d.date===today);
+const futureDays=dates.filter(d=>d.date>today && !d.error);
+const future=futureDays.flatMap(slots);
+const lessons=day && !day.error ? slots(day) : [];
+const current=lessons.find(s=>s.start<=minute && minute<s.end);
+const nextToday=lessons.find(s=>s.start>minute);
+const next=nextToday || future[0];
+const upcoming=future[0];
+// Request refresh at lesson starts/ends as well as occasional data updates;
+// iOS can delay the requested refresh.
+const boundaries=lessons.flatMap(s=>[s.start,s.end]).filter(t=>t>minute);
+const minsToBoundary=boundaries.length?Math.min(...boundaries)-minute:15;
+w.refreshAfterDate=new Date(now.getTime()+Math.max(1,Math.min(15,minsToBoundary))*60000);
+if(day?.url) w.url=day.url;
+else if(next?.url) w.url=next.url;
 const header=w.addStack(); header.centerAlignContent();
-label(header,'ФМЛ • 11Б',15,fg,true); header.addSpacer();
-label(header,'ЗАМЕНЫ',10,amber,true); w.addSpacer(8);
-if (!data || !data.dates.length) {
-  label(w,'Нет данных',15,fg,true);
-  w.addSpacer(5); label(w,'Открыть сайт лицея',11,muted);
-} else {
-  let dates=data.dates.slice().sort((a,b)=>a.date.localeCompare(b.date));
-  const afterSchool=new Date(Date.now()+3*3600000).getUTCHours()>=16;
-  if(afterSchool && dates.some(d=>d.date>mskDay())) dates=dates.filter(d=>d.date>mskDay());
-  const day=dates[0]; w.url=day.url || SOURCE;
-  label(w,dayLabel(day.date),20,fg,true); w.addSpacer(6);
-  if (day.date<mskDay()) label(w,'Архив • свежих файлов нет',11,amber);
-  if(data.links_only) {
-    label(w,'Открыть файл изменений ↗',13,amber,true);
-    w.addSpacer(5);
-    label(w,'Для уроков подключи schedule.json',10,muted);
-    if(family==='large') for(const d of dates.slice(1)){
-      w.addSpacer(8);const s=w.addStack();s.url=d.url;label(s,dayLabel(d.date)+'  ↗',13,fg,true);
-    }
-  } else if(day.error) {
-    label(w,'Не удалось разобрать файл',13,amber,true);
-    label(w,'Нажми, чтобы открыть оригинал',11,muted);
-  } else {
-    const changes=day.lessons.filter(x=>x.changed);
-    if (!changes.length) label(w,'Нет жёлтых отметок',14,fg,true);
-    const limit=family==='small'?2:family==='medium'?3:7;
-    for (const l of changes.slice(0,limit)) {
-      const row=w.addStack(); row.centerAlignContent(); row.url=day.url;
-      label(row,String(l.number)+' урок',11,amber,true); row.addSpacer(6);
-      label(row,l.subject || 'Пустая ячейка',13,fg,true); row.addSpacer();
-      if(l.room) label(row,l.room,11,muted); w.addSpacer(5);
-    }
-    if(changes.length>limit) label(w,'+'+(changes.length-limit)+' в документе',10,muted);
-    if(family==='large') {
-      w.addSpacer(4); label(w,'Полное расписание  ↗',11,amber);
-      for(const d of dates.slice(1,3)) { w.addSpacer(7);const row=w.addStack();row.url=d.url;label(row,dayLabel(d.date)+'  ↗',12,fg,true); }
-    }
+label(header,'ФМЛ • 11Б',small?13:15,fg,true); header.addSpacer();
+label(header,clock(Math.floor(minute))+' МСК',small?9:10,muted,true);
+w.addSpacer(small?6:9);
+
+function section(title, slot, color) {
+  const heading=w.addStack(); heading.centerAlignContent();
+  label(heading,title,small?9:10,color,true); heading.addSpacer();
+  if(slot) label(heading,(slot.date!==today?slot.date.slice(8)+'.'+slot.date.slice(5,7)+' • ':'')+slot.number+' урок',small?9:11,muted,true);
+  w.addSpacer(small?2:4);
+  if(!slot) return;
+  const time=clock(slot.start)+'–'+clock(slot.end)+(slot.approximate?' ≈':'');
+  label(w,time,small?10:12,muted);
+  w.addSpacer(2);
+  for(const item of slot.items.slice(0,2)) {
+    const line=w.addStack(); line.centerAlignContent(); line.url=slot.url;
+    const subject=item.subject || 'Пустая ячейка';
+    label(line,subject,small?12:family==='medium'?15:20,item.changed?amber:fg,true);
+    line.addSpacer(3);
+    if(item.room){line.addSpacer();label(line,item.room,small?10:13,muted);}
+    w.addSpacer(2);
   }
+}
+if(!data){
+  label(w,'Нет данных',16,fg,true);
+  w.addSpacer(4);label(w,'Нажми для открытия сайта',10,muted);
+} else {
+  section('СЕЙЧАС',current,green);
+  if(!current) {
+    if(day?.error) label(w,'Не удалось прочитать файл',small?12:16,amber,true);
+    else if(!day) label(w,'Нет файла на сегодня',small?12:17,fg,true);
+    else if(nextToday) {
+      const first=lessons[0];
+      label(w,minute<first.start?'До уроков':'Перемена',small?14:20,fg,true);
+    } else label(w,lessons.length?'Уроки закончились':'Нет уроков в файле',small?12:17,fg,true);
+  }
+  w.addSpacer(small?5:12);
+  section('СЛЕДУЮЩИЙ',next,amber);
+  if(!next) label(w,'Нет опубликованного урока',small?10:15,muted);
   w.addSpacer();
-  const stale=Date.now()-new Date(data.updated_at).getTime()>2*3600000;
-  label(w,(offline||stale?'Кэш / ':'')+'Проверка '+updated(data.updated_at),10,offline||stale?amber:muted);
+  if(family==='large') {
+    label(w,'Жёлтым — изменения в расписании',11,amber);
+    w.addSpacer(3);
+    label(w,'Полное расписание ↗',12,muted);
+    w.addSpacer(5);
+  }
+  if(!small){
+    const stale=Date.now()-new Date(data.updated_at).getTime()>2*3600000;
+    label(w,(offline||stale?'Кэш / ':'')+'Проверка '+msk(new Date(data.updated_at)).toISOString().slice(11,16)+' МСК',10,offline||stale?amber:muted);
+  }
 }
 if(config.runsInWidget) Script.setWidget(w); else await w.presentLarge();
 Script.complete();

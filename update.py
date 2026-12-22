@@ -37,6 +37,12 @@ def entry(number, subject, room, time, changed):
     return dict(number=int(number), subject=clean(subject), room=clean(room), time=clean(time), changed=bool(changed))
 
 
+def set_end_times(lessons, times):
+    for lesson in lessons:
+        lesson['end_time'] = times.get(lesson['number'], '')
+    return lessons
+
+
 def pdf_rows(data):
     with fitz.open(stream=data, filetype='pdf') as doc:
         for page in doc:
@@ -48,11 +54,13 @@ def pdf_rows(data):
                     if CLASS not in [clean(v) for v in row]: continue
                     c = [clean(v) for v in row].index(CLASS)
                     if h+1 >= len(rows) or clean(rows[h+1][c]) != 'Предмет': continue
-                    result, num, start = [], None, ''
+                    result, num, start, ends = [], None, '', {}
                     for i in range(h+2, len(rows)):
                         r = rows[i]
                         if clean(r[1]).isdigit():
                             num, start = int(r[1]), clean(r[2])
+                        elif num is not None and clean(r[2]):
+                            ends[num] = clean(r[2])
                         if num is None: continue
                         cells = table.rows[i].cells
                         marked = False
@@ -63,7 +71,7 @@ def pdf_rows(data):
                         subject, room = clean(r[c]), clean(r[c+1])
                         if subject or room or marked:
                             result.append(entry(num, subject, room, start, marked))
-                    return result, page.number + 1
+                    return set_end_times(result, ends), page.number + 1
     raise ValueError('Не найдена таблица 11Б в PDF')
 
 
@@ -85,16 +93,18 @@ def xlsx_rows(data):
                 if clean(cell.value) != CLASS: continue
                 h, c = cell.row, cell.column
                 if clean(sheet.cell(h+1,c).value) != 'Предмет': continue
-                result, num, start = [], None, ''
+                result, num, start, ends = [], None, '', {}
                 for i in range(h+2, min(h+20,sheet.max_row)+1):
                     n = clean(sheet.cell(i,2).value)
                     if n.isdigit(): num, start = int(n), clean(sheet.cell(i,3).value)
+                    elif num is not None and clean(sheet.cell(i,3).value):
+                        ends[num] = clean(sheet.cell(i,3).value)
                     if num is None: continue
                     a,b = sheet.cell(i,c),sheet.cell(i,c+1)
                     marked = xlsx_yellow(a) or xlsx_yellow(b)
                     if clean(a.value) or clean(b.value) or marked:
                         result.append(entry(num,a.value,b.value,start,marked))
-                return result, None
+                return set_end_times(result, ends), None
     raise ValueError('Не найдена таблица 11Б в Excel')
 
 
