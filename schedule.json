@@ -1,6 +1,6 @@
 {
   "class_name": "11Б",
-  "updated_at": "2026-12-24T09:46:19.284337+03:00",
+  "updated_at": "2026-12-24T17:27:16.428056+03:00",
   "dates": [
     {
       "date": "2026-12-24",
@@ -38,6 +38,118 @@
           "time": "10.50",
           "changed": false,
           "end_time": "11.30"
+        }
+      ],
+      "error": null
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Изменения в расписании на пятницу 25 декабря",
+      "url": "https://kirov-fml.gosuslugi.ru/netcat_files/22/3464/Izmeneniya_v_raspisanii_na_25.12.pdf#page=4",
+      "lessons": [
+        {
+          "number": 1,
+          "subject": "Физическая куль",
+          "room": "Фз2",
+          "time": "8.00",
+          "changed": false,
+          "end_time": "8.40"
+        },
+        {
+          "number": 1,
+          "subject": "",
+          "room": "Фз1",
+          "time": "8.00",
+          "changed": false,
+          "end_time": "8.40"
+        },
+        {
+          "number": 2,
+          "subject": "Физическая куль",
+          "room": "Фз2",
+          "time": "8.55",
+          "changed": false,
+          "end_time": "9.35"
+        },
+        {
+          "number": 2,
+          "subject": "",
+          "room": "Фз1",
+          "time": "8.55",
+          "changed": false,
+          "end_time": "9.35"
+        },
+        {
+          "number": 3,
+          "subject": "Обществознание",
+          "room": "405",
+          "time": "9.50",
+          "changed": false,
+          "end_time": "10.30"
+        },
+        {
+          "number": 4,
+          "subject": "География",
+          "room": "101",
+          "time": "10.50",
+          "changed": true,
+          "end_time": "11.30"
+        },
+        {
+          "number": 5,
+          "subject": "Алгебра",
+          "room": "302",
+          "time": "11.50",
+          "changed": false,
+          "end_time": "12.30"
+        },
+        {
+          "number": 5,
+          "subject": "Алгебра",
+          "room": "323",
+          "time": "11.50",
+          "changed": false,
+          "end_time": "12.30"
+        },
+        {
+          "number": 6,
+          "subject": "Алгебра",
+          "room": "302",
+          "time": "12.45",
+          "changed": false,
+          "end_time": "13.25"
+        },
+        {
+          "number": 6,
+          "subject": "Алгебра",
+          "room": "323",
+          "time": "12.45",
+          "changed": false,
+          "end_time": "13.25"
+        },
+        {
+          "number": 7,
+          "subject": "Литература",
+          "room": "407",
+          "time": "13.35",
+          "changed": false,
+          "end_time": "14.15"
+        },
+        {
+          "number": 8,
+          "subject": "СРусский язык",
+          "room": "407",
+          "time": "14.20",
+          "changed": false,
+          "end_time": "15.00"
+        },
+        {
+          "number": 9,
+          "subject": "СРусский язык",
+          "room": "407",
+          "time": "15.10",
+          "changed": false,
+          "end_time": "15.50"
         }
       ],
       "error": null
