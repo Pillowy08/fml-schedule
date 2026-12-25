@@ -1,47 +1,7 @@
 {
   "class_name": "11Б",
-  "updated_at": "2026-12-24T23:17:13.948496+03:00",
+  "updated_at": "2026-12-25T03:49:18.338245+03:00",
   "dates": [
-    {
-      "date": "2026-12-24",
-      "title": "Изменение в расписании на четверг 24 декабря",
-      "url": "https://kirov-fml.gosuslugi.ru/netcat_files/22/3464/Izmeneniya_v_raspisanii_na_24.12.pdf#page=4",
-      "lessons": [
-        {
-          "number": 1,
-          "subject": "ПРЗ Физика",
-          "room": "218",
-          "time": "8.00",
-          "changed": false,
-          "end_time": "8.40"
-        },
-        {
-          "number": 2,
-          "subject": "ПРЗ Физика",
-          "room": "218",
-          "time": "8.55",
-          "changed": false,
-          "end_time": "9.35"
-        },
-        {
-          "number": 3,
-          "subject": "Информатика",
-          "room": "319",
-          "time": "9.50",
-          "changed": false,
-          "end_time": "10.30"
-        },
-        {
-          "number": 4,
-          "subject": "Информатика",
-          "room": "319",
-          "time": "10.50",
-          "changed": false,
-          "end_time": "11.30"
-        }
-      ],
-      "error": null
-    },
     {
       "date": "2026-12-25",
       "title": "Изменения в расписании на пятницу 25 декабря",
