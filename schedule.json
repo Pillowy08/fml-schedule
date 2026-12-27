@@ -1,59 +1,67 @@
 {
   "class_name": "11Б",
-  "updated_at": "2026-12-27T04:56:05.420488+03:00",
+  "updated_at": "2026-12-27T11:50:30.973034+03:00",
   "dates": [
     {
-      "date": "2026-12-26",
-      "title": "Изменения в расписании на субботу 26 декабря",
-      "url": "https://kirov-fml.gosuslugi.ru/netcat_files/22/3464/26.12.2026.xlsx",
+      "date": "2026-12-28",
+      "title": "Изменение в расписании на понедельник 28 декабря",
+      "url": "https://kirov-fml.gosuslugi.ru/netcat_files/22/3464/28.12.2026.xlsx",
       "lessons": [
         {
-          "number": 2,
-          "subject": "История",
+          "number": 1,
+          "subject": "Пробное ЕГЭ по выбору",
           "room": "407",
-          "time": "8.55",
+          "time": "8.00",
           "changed": false,
-          "end_time": "9.35"
+          "end_time": "8.30"
+        },
+        {
+          "number": 2,
+          "subject": "начало 8.00",
+          "room": "407",
+          "time": "8.40",
+          "changed": false,
+          "end_time": "9.10"
         },
         {
           "number": 3,
-          "subject": "Биология",
-          "room": "317",
-          "time": "9.50",
+          "subject": "орг. Лажинцева ЕА",
+          "room": "407",
+          "time": "9.25",
           "changed": false,
-          "end_time": "10.30"
-        },
-        {
-          "number": 4,
-          "subject": "Физическая куль",
-          "room": "Фз2",
-          "time": "10.50",
-          "changed": false,
-          "end_time": "11.30"
+          "end_time": "9.55"
         },
         {
           "number": 4,
           "subject": "",
-          "room": "Фз1",
-          "time": "10.50",
+          "room": "407",
+          "time": "10.15",
           "changed": false,
-          "end_time": "11.30"
+          "end_time": "10.45"
         },
         {
           "number": 5,
-          "subject": "Физика",
-          "room": "218",
-          "time": "11.50",
+          "subject": "",
+          "room": "407",
+          "time": "11.05",
           "changed": false,
-          "end_time": "12.30"
+          "end_time": "11.35"
         },
         {
           "number": 6,
-          "subject": "Физика",
-          "room": "218",
-          "time": "12.45",
+          "subject": "",
+          "room": "407",
+          "time": "11.55",
           "changed": false,
-          "end_time": "13.25"
+          "end_time": "12.25"
+        },
+        {
+          "number": 7,
+          "subject": "",
+          "room": "407",
+          "time": "12.35",
+          "changed": false,
+          "end_time": "13.05"
         }
       ],
       "error": null
