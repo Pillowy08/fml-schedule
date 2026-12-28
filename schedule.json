@@ -1,6 +1,6 @@
 {
   "class_name": "11Б",
-  "updated_at": "2026-12-28T03:18:42.444602+03:00",
+  "updated_at": "2026-12-28T21:12:55.994395+03:00",
   "dates": [
     {
       "date": "2026-12-28",
@@ -62,6 +62,54 @@
           "time": "12.35",
           "changed": false,
           "end_time": "13.05"
+        }
+      ],
+      "error": null
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Изменения в расписании на вторник 29 декабря (изменено в 19:00)",
+      "url": "https://kirov-fml.gosuslugi.ru/netcat_files/22/3464/Izmeneniya_v_raspisanii_na_29.12.pdf#page=4",
+      "lessons": [
+        {
+          "number": 1,
+          "subject": "",
+          "room": "407",
+          "time": "8.00",
+          "changed": false,
+          "end_time": "8.40"
+        },
+        {
+          "number": 2,
+          "subject": "",
+          "room": "407",
+          "time": "8.55",
+          "changed": false,
+          "end_time": "9.35"
+        },
+        {
+          "number": 3,
+          "subject": "Пробный ЕГЭ по выбору орг Лажинцева ЕА",
+          "room": "407",
+          "time": "9.50",
+          "changed": false,
+          "end_time": "10.30"
+        },
+        {
+          "number": 4,
+          "subject": "",
+          "room": "407",
+          "time": "10.50",
+          "changed": false,
+          "end_time": "11.30"
+        },
+        {
+          "number": 5,
+          "subject": "",
+          "room": "407",
+          "time": "11.50",
+          "changed": false,
+          "end_time": "12.30"
         }
       ],
       "error": null
