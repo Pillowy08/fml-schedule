@@ -1,6 +1,6 @@
 {
   "class_name": "11Б",
-  "updated_at": "2026-12-29T12:37:21.177459+03:00",
+  "updated_at": "2026-12-29T20:33:34.223007+03:00",
   "dates": [
     {
       "date": "2026-12-29",
@@ -46,6 +46,22 @@
           "time": "11.50",
           "changed": false,
           "end_time": "12.30"
+        }
+      ],
+      "error": null
+    },
+    {
+      "date": "2026-12-30",
+      "title": "Изменения в расписании на среду 30 декабря",
+      "url": "https://kirov-fml.gosuslugi.ru/netcat_files/22/3464/Izmeneniya_v_raspisanii_na_30.12.pdf#page=4",
+      "lessons": [
+        {
+          "number": 2,
+          "subject": "Выезд классом",
+          "room": "",
+          "time": "8.55",
+          "changed": false,
+          "end_time": "9.35"
         }
       ],
       "error": null
